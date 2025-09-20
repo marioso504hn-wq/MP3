@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reproductor Simple - Local + Online</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Reproductor Simple 🎧</h1>
+      <p class="subtitle">Guarda canciones locales y añade URLs desde archivos index (.m3u, .txt, .json)</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Biblioteca local</h2>
+        <div class="controls">
+          <label class="btn">
+            Añadir archivos locales
+            <input id="localFilesInput" type="file" accept="audio/*" multiple />
+          </label>
+          <button id="scanLocalBtn" class="btn">Recargar biblioteca</button>
+          <button id="exportLibraryBtn" class="btn">Exportar biblioteca (JSON)</button>
+        </div>
+
+        <div id="dropZone" class="drop-zone">Arrastra archivos aquí o usa "Añadir archivos locales"</div>
+
+        <ul id="localList" class="media-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Favoritos online (Index)</h2>
+        <div class="controls">
+          <label class="btn">
+            Importar archivo index (.m3u / .txt / .json)
+            <input id="indexFileInput" type="file" accept=".m3u,.m3u8,.txt,.json" />
+          </label>
+
+          <input id="urlInput" type="url" placeholder="Agregar URL manual" />
+          <button id="addUrlBtn" class="btn">Agregar URL</button>
+          <button id="exportFavsBtn" class="btn">Exportar favoritos (JSON)</button>
+        </div>
+
+        <input id="searchFavs" placeholder="Buscar favoritos..." />
+
+        <ul id="favList" class="media-list"></ul>
+      </section>
+
+      <section class="panel player-panel">
+        <h2>Reproducción</h2>
+        <div id="nowPlaying" class="now-playing">— Nada reproduciendo —</div>
+
+        <div class="player-controls">
+          <button id="prevBtn" class="btn">◀◀</button>
+          <button id="playPauseBtn" class="btn">▶</button>
+          <button id="nextBtn" class="btn">▶▶</button>
+          <input id="seek" type="range" min="0" max="100" value="0" />
+          <span id="time">00:00 / 00:00</span>
+        </div>
+
+        <audio id="audio" preload="metadata"></audio>
+      </section>
+    </main>
+
+    <footer>
+      <small>Proyecto listo para subir a GitHub • Revisa README para instrucciones de deploy</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
